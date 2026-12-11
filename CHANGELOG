@@ -1,4 +1,57 @@
 Changelog:
+    ver. 1.008 (Welly-Modify)
+        a. 站台書籤新增「2FA 密鑰」欄位: 登入時站台詢問兩階段驗證碼,
+           會依密鑰算出當下的 6 位數驗證碼 (TOTP) 並自動填入.
+           沒有儲存自動登入密碼、手動輸入密碼時也會填
+        b. 站台沒有詢問時不會送出任何東西; 驗證碼只填一次,
+           被拒絕時不會自動重試
+        c. 密鑰存放在 macOS 的鑰匙圈 (名稱為 Welly 2FA 的項目),
+           不寫進偏好設定. 密鑰以站台位址區分, 修改站台位址後
+           需要重新填寫
+
+    ver. 1.007 (Welly-Modify)
+        a. 「預設處理網址連結方式」設為「內建QuickLook開啟」時,
+           一般網頁連結以 Welly 內建的網頁視窗開啟. 工具列有上一頁、
+           下一頁、重新載入與「以瀏覽器開啟」; http:// 連結會先改成
+           https:// 載入, 載入失敗才交給外部瀏覽器
+        b. 修正文章較長 (大約超過 13～15 頁) 時, 長截圖 (command+/)
+           存出來的圖全黑的問題
+        c. 長截圖的存放目錄由「下載項目」裡的 welly-clyang_screenshot
+           改為 welly_screenshot, 頁尾只保留截圖時間與頁碼
+        d. 修正點擊連結偶爾沒有反應, 要再點一次的問題
+
+    ver. 1.006 (Welly-Modify)
+        a. 「關於 Welly」視窗最前面新增「Welly - Goston's build」區塊,
+           說明本版以 clyang 版為基礎, 並附上專案的 GitHub 連結
+        b. 「關於 Welly」視窗下方的版權列改為
+           「© Welly Team, clyang & Goston, 2017–2026」
+
+    ver. 1.005 (Welly-Modify)
+        a. 工具列的防閒置圖示改用系統圖示「zzz」, 啟用時為強調色底、
+           白色圖示, 與其他切換按鈕一致
+
+    ver. 1.004 (Welly-Modify)
+        ** 以下功能需先在「偏好設定」>「連線」把「預設處理網址連結方式」
+           設為「內建QuickLook開啟」; 按住 Shift 點擊連結則一律用瀏覽器開啟
+
+        a. 圖片預覽支援 imgur 沒有副檔名的連結 (imgur.com/<代碼>);
+           相簿與圖庫連結、已移除或不存在的圖片維持用瀏覽器開啟
+        b. 圖片預覽支援 webp、avif、heic 格式 (avif 需要 macOS 13 以上)
+        c. YouTube 影片連結 (含 youtu.be、Shorts 與直播) 以內建的播放視窗
+           開啟, 按下播放鍵才開始播放, 關閉視窗即停止播放
+
+    ver. 1.003 (Welly-Modify)
+        a. 修正防閒置觸發後畫面會換頁的問題: 經外部 telnet 程式送出的
+           0xFF 會被轉義, 伺服器因此把後面的 0x06 當成 Ctrl-F (下一頁).
+           現在 telnet:// 與 wss:// 連線改經轉送層, 把 IAC DO TIMING-MARK
+           原樣送往伺服器; ssh:// 連線維持不變
+        b. 以自訂指令 (在網址列直接輸入指令) 開啟的連線不再送出防閒置
+        c. 防閒置的閒置門檻由約 2 分鐘改為 3 分鐘 (180 秒)
+
+    ver. 1.002 (Welly-Modify)
+        a. 連線中斷後, 分頁標題會由「站台名稱」變成
+           「站台名稱 - 連線已中斷」, 重新連線後還原成站台名稱
+
     ver. 1.001 (Welly-Modify)
         a. 接收端忽略伺服器對防閒置的回應 IAC WILL TIMING-MARK
            (0xFF 0xFB 0x06) 與 IAC WONT TIMING-MARK (0xFF 0xFC 0x06),
