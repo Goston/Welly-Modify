@@ -82,8 +82,11 @@ SYNTHESIZE_SINGLETON_FOR_CLASS(WLSitesPanelController);
 
 - (void)saveSites {
     NSMutableArray *a = [NSMutableArray array];
-    for (WLSite *s in _sites)
+    for (WLSite *s in _sites) {
+        // 2FA 密鑰不放在偏好設定，另外寫進鑰匙圈
+        [s commitTotpSecret];
         [a addObject:[s dictionaryOfSite]];
+    }
     [[NSUserDefaults standardUserDefaults] setObject:a forKey:@"Sites"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 	

@@ -25,6 +25,9 @@
     NSString *_idBlacklist;
     WLProxyType _proxyType;
     NSString *_proxyAddress;
+    // 在站台面板輸入、還沒寫進鑰匙圈的 2FA 密鑰
+    NSString *_totpSecret;
+    BOOL _totpSecretEdited;
 }
 
 @property (readwrite, copy) NSString *name;
@@ -39,6 +42,11 @@
 @property (readwrite, assign) BOOL shouldEnableMouse;
 @property (readwrite, assign) WLProxyType proxyType;
 @property (readwrite, copy) NSString *proxyAddress;
+// 2FA 密鑰，給站台面板的欄位用。密鑰存放在鑰匙圈（見 WLTOTP）而不是偏好設定：
+// 讀取時不會取出真正的密鑰，已設定就回傳固定的遮罩字串；
+// 設定的值只是暫存，呼叫 commitTotpSecret 才會寫進鑰匙圈
+@property (readwrite, copy, nonatomic) NSString *totpSecret;
+- (void)commitTotpSecret;
 
 + (WLSite *)site;
 + (WLSite *)siteWithDictionary:(NSDictionary *)d;

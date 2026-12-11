@@ -80,6 +80,7 @@
 		85145AAE0AB40192009FC710 /* WLTerminal.m in Sources */ = {isa = PBXBuildFile; fileRef = 85145AAD0AB40192009FC710 /* WLTerminal.m */; };
 		8570AD5F0A3923A900838442 /* WLTerminalView.m in Sources */ = {isa = PBXBuildFile; fileRef = 8570AD5E0A3923A900838442 /* WLTerminalView.m */; };
 		8579CA2A0CF21D3D005A8353 /* WLSite.m in Sources */ = {isa = PBXBuildFile; fileRef = 8579CA290CF21D3D005A8353 /* WLSite.m */; };
+		A7E1C0332E00000200A1B2C3 /* WLTOTP.m in Sources */ = {isa = PBXBuildFile; fileRef = A7E1C0322E00000200A1B2C3 /* WLTOTP.m */; };
 		857EAE4F0CF1D89300777C15 /* offline.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 857EAE4E0CF1D89300777C15 /* offline.pdf */; };
 		85834C100CFEC3F30015E348 /* Whit.aiff in Resources */ = {isa = PBXBuildFile; fileRef = 85834C0F0CFEC3F30015E348 /* Whit.aiff */; };
 		858A54E60CAE78C8000E1AA7 /* YLMarkedTextView.m in Sources */ = {isa = PBXBuildFile; fileRef = 858A54E50CAE78C8000E1AA7 /* YLMarkedTextView.m */; };
@@ -301,6 +302,8 @@
 		8570AD5E0A3923A900838442 /* WLTerminalView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WLTerminalView.m; sourceTree = "<group>"; };
 		8579CA280CF21D3D005A8353 /* WLSite.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WLSite.h; sourceTree = "<group>"; };
 		8579CA290CF21D3D005A8353 /* WLSite.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WLSite.m; sourceTree = "<group>"; };
+		A7E1C0312E00000200A1B2C3 /* WLTOTP.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WLTOTP.h; sourceTree = "<group>"; };
+		A7E1C0322E00000200A1B2C3 /* WLTOTP.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WLTOTP.m; sourceTree = "<group>"; };
 		857EAE4E0CF1D89300777C15 /* offline.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = offline.pdf; sourceTree = "<group>"; };
 		85834C0F0CFEC3F30015E348 /* Whit.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; path = Whit.aiff; sourceTree = "<group>"; };
 		858A54E40CAE78C8000E1AA7 /* YLMarkedTextView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YLMarkedTextView.h; sourceTree = "<group>"; };
@@ -843,6 +846,8 @@
 				1600D7AE0E51C2B100496E3E /* WLTerminalFeeder.m */,
 				8579CA280CF21D3D005A8353 /* WLSite.h */,
 				8579CA290CF21D3D005A8353 /* WLSite.m */,
+				A7E1C0312E00000200A1B2C3 /* WLTOTP.h */,
+				A7E1C0322E00000200A1B2C3 /* WLTOTP.m */,
 				85E7825A0D057E8400BDA3FB /* YLEmoticon.h */,
 				85E7825B0D057E8400BDA3FB /* YLEmoticon.m */,
 			);
@@ -1005,6 +1010,7 @@
 				DF5927671FA0A81B005C72FF /* WLTrackDB.m in Sources */,
 				858A54E60CAE78C8000E1AA7 /* YLMarkedTextView.m in Sources */,
 				8579CA2A0CF21D3D005A8353 /* WLSite.m in Sources */,
+				A7E1C0332E00000200A1B2C3 /* WLTOTP.m in Sources */,
 				859252F50CFD4F860054E3D6 /* WLContextualMenuManager.m in Sources */,
 				DF0C69551F7A9D730007742D /* WLPostPushDelegate.m in Sources */,
 				85F702680D033FF90035F600 /* DBPrefsWindowController.m in Sources */,

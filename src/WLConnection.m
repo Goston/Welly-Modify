@@ -25,6 +25,7 @@
 #import "WLTrackDB.h"
 #import "WLMainFrameController.h"
 #import "WLTrackArticlePanel.h"
+#import "WLTOTP.h"
 
 @implementation NSTabView (Safe)
 
@@ -644,6 +645,27 @@
                 }
             }
             
+        }
+    }
+
+    // 站台有設定 2FA 密鑰時，等伺服器詢問兩階段驗證碼才算出驗證碼填入；沒有詢問就什麼都不送。
+    // 提示文字出自 pttbbs（daemon/logind/logind.c 與 mbbsd/mbbsd.c），游標會停在提示所在的那一列
+    if ([WLTOTP hasSecretForAddress:[_site address]]) {
+        while (i < maxAttempt && _connected) {
+            ++i;
+            usleep(sleepTime);
+            textLine = [self getTerminalNthLine:[_feeder cursorY] + 1];
+            if ([textLine containsString:@"兩階段(2FA)驗證碼"]) {
+                // 先取出密鑰再取時間：讀鑰匙圈可能要等使用者授權，驗證碼要以送出當下的時間計算
+                NSString *secret = [WLTOTP secretForAddress:[_site address]];
+                NSString *code = [WLTOTP codeWithSecret:secret date:[NSDate date]];
+                if (code) {
+                    [self sendText:code];
+                    [self sendBytes:"\r" length:1];
+                }
+                // 只填一次；驗證碼被拒絕時交給使用者處理，不自動重試
+                break;
+            }
         }
     }
     return;

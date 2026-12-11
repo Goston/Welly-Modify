@@ -11,6 +11,10 @@
 
 #import "WLSite.h"
 #import "WLGlobalConfig.h"
+#import "WLTOTP.h"
+
+// 站台已設定 2FA 密鑰時，欄位顯示的遮罩字串（不是合法的 Base32，不會與真正的密鑰混淆）
+static NSString *const WLSiteTotpSecretMask = @"••••••••••••••••";
 
 NSString *const YLSiteNameAttributeName = @"name";
 NSString *const YLSiteAddressAttributeName = @"address";
@@ -68,8 +72,59 @@ NSString *const WLDefaultSiteName = @"DefaultSiteName";
     [_idBlacklist release];
     [_proxyAddress release];
     [_autoReplyString release];
+    [_totpSecret release];
     
     [super dealloc];
+}
+
+#pragma mark -
+#pragma mark 2FA Secret
+// 鑰匙圈項目以位址區分，位址一改，欄位要跟著重新顯示
++ (NSSet *)keyPathsForValuesAffectingTotpSecret {
+    return [NSSet setWithObject:@"address"];
+}
+
+- (NSString *)totpSecret {
+    if (_totpSecretEdited)
+        return _totpSecret;
+    return [WLTOTP hasSecretForAddress:_address] ? WLSiteTotpSecretMask : nil;
+}
+
+- (void)setTotpSecret:(NSString *)value {
+    // 欄位內容仍是遮罩，表示使用者沒有改動
+    if ([value isEqualToString:WLSiteTotpSecretMask])
+        return;
+    NSString *secret = nil;
+    if ([value length] > 0) {
+        secret = [WLTOTP normalizedSecret:value];
+        if (secret == nil) {
+            // 不是合法的 Base32 密鑰：不接受。欄位在送出內容的當下不會理會模型的變更通知，
+            // 所以等這次編輯結束後再通知一次，讓它回到原本的內容
+            NSBeep();
+            [self performSelector:@selector(totpSecretDidChange) withObject:nil afterDelay:0 inModes:[NSArray arrayWithObject:NSRunLoopCommonModes]];
+            return;
+        }
+    }
+    [_totpSecret release];
+    _totpSecret = [secret copy];
+    _totpSecretEdited = YES;
+}
+
+// 讓站台面板的欄位重新讀取 totpSecret
+- (void)totpSecretDidChange {
+    [self willChangeValueForKey:@"totpSecret"];
+    [self didChangeValueForKey:@"totpSecret"];
+}
+
+- (void)commitTotpSecret {
+    if (!_totpSecretEdited)
+        return;
+    [WLTOTP setSecret:_totpSecret forAddress:_address];
+    [_totpSecret release];
+    _totpSecret = nil;
+    _totpSecretEdited = NO;
+    // 欄位改為顯示鑰匙圈裡的狀態（遮罩或空白）
+    [self totpSecretDidChange];
 }
 
 + (WLSite *)site {
