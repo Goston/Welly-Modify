@@ -15,9 +15,9 @@ Welly-Modify 是 macOS 上的 BBS 用戶端 Welly 的修改版，以 [clyang/wel
 
 ## 下載與安裝
 
-最新版：[1.007](https://github.com/Goston/Welly-Modify/releases/latest)
+最新版：[1.008](https://github.com/Goston/Welly-Modify/releases/latest)
 
-1. 到 [Releases](https://github.com/Goston/Welly-Modify/releases/latest) 下載 `Welly-1.007.zip`。
+1. 到 [Releases](https://github.com/Goston/Welly-Modify/releases/latest) 下載 `Welly-1.008.zip`。
 2. 解壓縮後，把 `Welly.app` 拖到「應用程式」。
 
 系統需求：macOS 12.0 以上，支援 Apple Silicon 與 Intel。
@@ -59,9 +59,13 @@ xattr -dr com.apple.quarantine /Applications/Welly.app
     - 點擊文章中的網頁連結時，會在 Welly 自己的網頁視窗開啟，不必切換到瀏覽器。視窗只有一個，再點別的連結就換成新的網頁；工具列有上一頁、下一頁、重新載入與「以瀏覽器開啟」。
     - `http://` 連結會先改成 `https://` 載入，載入失敗才交給外部瀏覽器。網頁視窗不會共用瀏覽器的登入狀態。
     - 圖片連結仍以 Quick Look 預覽，YouTube 影片連結仍以播放視窗開啟。同樣需把「預設處理網址連結方式」設為「內建QuickLook開啟」；按住 Shift 點擊時仍會以瀏覽器開啟。
-5. **自動更新改用自己的更新來源**
+5. **登入時自動填入兩階段驗證（2FA）的驗證碼**（1.008 起）
+    - 「站台」面板的位址下方新增「2FA 密鑰」欄位，填入在 PTT 設定兩階段驗證時取得的金鑰（Base32）。登入時 PTT 詢問兩階段驗證碼，Welly 會依密鑰算出當下的 6 位數驗證碼（TOTP）並自動填入。
+    - 站台沒有詢問時（例如 PTT 設為「同 IP 免驗證」）不會送出任何東西。驗證碼只填一次，被拒絕時不會自動重試。
+    - 密鑰存放在 macOS 的鑰匙圈（名稱為 `Welly 2FA` 的項目），不寫進偏好設定。欄位只顯示圓點；清空欄位再關閉面板即可移除。密鑰以站台位址區分，修改位址後需要重新填寫。
+6. **自動更新改用自己的更新來源**
     - 更新來源由上游改為本 repo 的 [update.xml](update.xml)，驗證更新檔用的簽章公鑰（`src/dsa_pub.pem`）也換成 Welly-Modify 自己的，不會再被自動更新成 clyang 版。
-6. **版本號重新起算**
+7. **版本號重新起算**
     - 版本號不再延續上游，從 1.0 (1) 重新起算。
 
 ## 主要功能
@@ -201,9 +205,13 @@ Main changes relative to upstream clyang/welly 3.2.0:
     - Clicking a web link opens it in Welly's own web window instead of switching to the browser. There is a single window that is reused for the next link, with Back, Forward, Reload and "Open in Browser" in the toolbar.
     - `http://` links are loaded as `https://` first and handed to the external browser only if that fails. The web window does not share your browser's sign-in state.
     - Image links still use Quick Look and YouTube links still use the player window. This also requires "Default URL Open" to be set to "Builtin Quicklook"; Shift-clicking still opens the browser.
-5. **Own update feed**
+5. **2FA code auto-fill at login** (since 1.008)
+    - The address book panel has a new "2FA Secret" field below the address. Enter the setup key (Base32) that PTT gives you when you enable two-factor authentication. When PTT asks for the 2FA code at login, Welly computes the current 6-digit TOTP code from the secret and enters it.
+    - Nothing is sent if the site does not ask (for example when PTT is set to skip 2FA from the same IP). The code is entered only once; if it is rejected, Welly does not retry.
+    - The secret is stored in the macOS Keychain (an item named `Welly 2FA`), not in the preferences file. The field only shows dots; clear it and close the panel to remove the secret. Secrets are kept per site address, so enter it again after changing the address.
+6. **Own update feed**
     - The auto-update feed now points to [update.xml](update.xml) in this repo, and the public key used to verify updates (`src/dsa_pub.pem`) is replaced with Welly-Modify's own, so the app is no longer updated back to the clyang edition.
-6. **New version numbering**
+7. **New version numbering**
     - Versions no longer follow upstream and start over from 1.0 (1).
 
 ### Features
