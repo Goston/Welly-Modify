@@ -6,6 +6,18 @@
         <description>Welly-Modify 的自動更新資訊</description>
         <language>zh-TW</language>
         <item>
+            <title>1.008 版</title>
+            <description><![CDATA[
+                <ul>
+                    <li>新功能：「站台」面板新增「2FA 密鑰」欄位。登入時 PTT 詢問兩階段驗證碼，會依密鑰算出驗證碼（TOTP）自動填入；站台沒有詢問就不會送出</li>
+                    <li>密鑰存放在 macOS 的鑰匙圈（名稱為 Welly 2FA 的項目），不寫進偏好設定</li>
+                </ul>
+            ]]></description>
+            <pubDate>Sat, 12 Dec 2026 00:30:12 +0800</pubDate>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/Goston/Welly-Modify/releases/download/1.008/Welly-1.008.zip" sparkle:version="9" sparkle:shortVersionString="1.008" length="12750125" type="application/octet-stream" sparkle:dsaSignature="MD4CHQC0cLUL4ruOAbyGZA9oHAFBfAhP/noZ7yBhX7JzAh0AtNPpTI/2bhVw0iwtteBTNVPiYSKouNAKLwYSxQ==" />
+        </item>
+        <item>
             <title>1.007 版</title>
             <description><![CDATA[
                 <ul>
