@@ -6,6 +6,17 @@
         <description>Welly-Modify 的自動更新資訊</description>
         <language>zh-TW</language>
         <item>
+            <title>1.009 版</title>
+            <description><![CDATA[
+                <ul>
+                    <li>因應 PTT 2FA 驗證登入訊息變更，調整相關邏輯：登入時游標所在的那一列出現「驗證碼」就自動填入兩階段驗證碼</li>
+                </ul>
+            ]]></description>
+            <pubDate>Mon, 21 Dec 2026 08:40:26 +0800</pubDate>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/Goston/Welly-Modify/releases/download/1.009/Welly-1.009.zip" sparkle:version="10" sparkle:shortVersionString="1.009" length="12750080" type="application/octet-stream" sparkle:dsaSignature="MD4CHQCnw3ACtNPNHn/GSRRAROafsAoTALlqYMaj4ogKAh0AmPEP6L+c+kRjW1iyk3cizq7X3qsX3SscDVFK+A==" />
+        </item>
+        <item>
             <title>1.008 版</title>
             <description><![CDATA[
                 <ul>
